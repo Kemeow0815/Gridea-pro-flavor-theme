@@ -1,0 +1,607 @@
+{
+  "name": "flavor",
+  "version": "1.0.0",
+  "author": "Gridea Pro",
+  "description": "A dark editorial theme inspired by modern newsletter platforms. Features cinematic hero sections, compact post cards, and Spectral serif typography.",
+  "engine": "jinja2",
+  "templateEngine": "jinja2",
+  "customConfig": [
+    {
+      "name": "siteLogo",
+      "label": "站点 Logo",
+      "group": "基础设置",
+      "type": "picture-upload",
+      "value": "",
+      "note": "推荐尺寸 40x40，正方形"
+    },
+    {
+      "name": "siteWordmark",
+      "label": "站点文字 Logo",
+      "group": "基础设置",
+      "type": "picture-upload",
+      "value": "",
+      "note": "推荐高度 36px，横向文字标识"
+    },
+    {
+      "name": "heroTitle",
+      "label": "Hero 标题",
+      "group": "首页设置",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "heroSubtitle",
+      "label": "Hero 副标题",
+      "group": "首页设置",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "heroImage",
+      "label": "Hero 背景图",
+      "group": "首页设置",
+      "type": "picture-upload",
+      "value": ""
+    },
+    {
+      "name": "heroLink",
+      "label": "Hero 链接",
+      "group": "首页设置",
+      "type": "input",
+      "value": "",
+      "note": "点击 Hero 跳转的文章链接"
+    },
+    {
+      "name": "heroWaveEnable",
+      "label": "启用 Hero 水波纹",
+      "group": "首页设置",
+      "type": "toggle",
+      "value": false,
+      "note": "在 Hero 底部显示水波纹动画效果"
+    },
+    {
+      "name": "heroWaveColor",
+      "label": "水波纹颜色",
+      "group": "首页设置",
+      "type": "input",
+      "value": "#ffffff",
+      "note": "水波纹颜色，默认白色"
+    },
+    {
+      "name": "popularPostCount",
+      "label": "热门文章数量",
+      "group": "首页设置",
+      "type": "select",
+      "value": "12",
+      "options": [
+        {
+          "label": "4 个",
+          "value": "4"
+        },
+        {
+          "label": "8 个",
+          "value": "8"
+        },
+        {
+          "label": "12 个",
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "name": "showHero",
+      "label": "显示 Hero 区域",
+      "group": "首页设置",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "accentColor",
+      "label": "主题强调色",
+      "group": "外观设置",
+      "type": "input",
+      "value": "#16C47F",
+      "note": "默认墨绿色"
+    },
+    {
+      "name": "loadingOverlayEnable",
+      "label": "启用加载页面",
+      "group": "外观设置",
+      "type": "toggle",
+      "value": false,
+      "note": "页面加载时显示加载动画"
+    },
+    {
+      "name": "loadingOverlayTitle",
+      "label": "加载标题",
+      "group": "外观设置",
+      "type": "input",
+      "value": "LOADING",
+      "note": "加载页面显示的标题"
+    },
+    {
+      "name": "loadingOverlaySpinner",
+      "label": "显示加载动画",
+      "group": "外观设置",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "showSearch",
+      "label": "显示搜索",
+      "group": "功能开关",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "showSidebar",
+      "label": "显示侧边栏",
+      "group": "功能开关",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "name": "sidebarDescription",
+      "label": "侧边栏简介",
+      "group": "侧边栏设置",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "showSubscribe",
+      "label": "显示订阅框",
+      "group": "功能开关",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "name": "githubUrl",
+      "label": "GitHub",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "twitterUrl",
+      "label": "Twitter/X",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "weiboUrl",
+      "label": "微博",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "telegramUrl",
+      "label": "Telegram",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "qqUrl",
+      "label": "QQ",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "bilibiliUrl",
+      "label": "Bilibili",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "jikeUrl",
+      "label": "即刻",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "emailUrl",
+      "label": "邮箱",
+      "group": "社交链接",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "customCss",
+      "label": "自定义 CSS",
+      "group": "高级设置",
+      "type": "textarea",
+      "value": "",
+      "note": "追加到主样式后面"
+    },
+    {
+      "name": "customJs",
+      "label": "自定义 JavaScript",
+      "group": "高级设置",
+      "type": "textarea",
+      "value": "",
+      "note": "追加到页面底部"
+    },
+    {
+      "name": "footerInfo",
+      "label": "页脚信息",
+      "group": "基础设置",
+      "type": "textarea",
+      "value": "",
+      "note": "支持 HTML"
+    },
+    {
+      "name": "footerNavData",
+      "label": "底部导航数据",
+      "group": "基础设置",
+      "type": "textarea",
+      "value": "",
+      "note": "JSON格式，例如：[{\"name\":\"首页\",\"link\":\"/\"},{\"name\":\"关于\",\"link\":\"/post/about\"}]"
+    },
+    {
+      "name": "linkPageAuthor",
+      "label": "友链页面博主名称",
+      "group": "友链设置",
+      "type": "input",
+      "value": "",
+      "note": "用于友链申请页面的博主字段，留空则使用站点名称"
+    },
+    {
+      "name": "linkPageDesc",
+      "label": "友链页面博客介绍",
+      "group": "友链设置",
+      "type": "input",
+      "value": "",
+      "note": "用于友链申请页面的介绍字段，留空则使用站点描述"
+    },
+    {
+      "name": "linkPageAvatar",
+      "label": "友链页面头像地址",
+      "group": "友链设置",
+      "type": "input",
+      "value": "",
+      "note": "用于友链申请页面的头像字段，留空则使用站点头像"
+    },
+    {
+      "name": "linkPageEmail",
+      "label": "友链申请邮箱",
+      "group": "友链设置",
+      "type": "input",
+      "value": "",
+      "note": "用于友链申请页面的联系邮箱"
+    },
+    {
+      "name": "linkPageRss",
+      "label": "友链页面RSS地址",
+      "group": "友链设置",
+      "type": "input",
+      "value": "",
+      "note": "用于友链申请页面的RSS字段，留空则使用站点RSS"
+    },
+    {
+      "name": "timetableDataUrl",
+      "label": "课程表数据文件路径",
+      "group": "课程表设置",
+      "type": "input",
+      "value": "./timetable/大三下.json",
+      "note": "课程表JSON数据文件的相对路径"
+    },
+    {
+      "name": "timetableStartDate",
+      "label": "学期开始日期",
+      "group": "课程表设置",
+      "type": "input",
+      "value": "2026-03-02",
+      "note": "格式：YYYY-MM-DD，用于计算当前周"
+    },
+    {
+      "name": "timetableMaxWeek",
+      "label": "学期总周数",
+      "group": "课程表设置",
+      "type": "number",
+      "value": 20,
+      "note": "本学期最大周数"
+    },
+    {
+      "name": "timetableNodes",
+      "label": "每天节数",
+      "group": "课程表设置",
+      "type": "number",
+      "value": 11,
+      "note": "每天上课节数"
+    },
+    {
+      "name": "sponsorAlipayQr",
+      "label": "支付宝收款码",
+      "group": "赞助设置",
+      "type": "picture-upload",
+      "value": "",
+      "note": "支付宝收款二维码图片"
+    },
+    {
+      "name": "sponsorWechatQr",
+      "label": "微信收款码",
+      "group": "赞助设置",
+      "type": "picture-upload",
+      "value": "",
+      "note": "微信收款二维码图片"
+    },
+    {
+      "name": "sponsorDataUrl",
+      "label": "赞助者数据文件",
+      "group": "赞助设置",
+      "type": "input",
+      "value": "",
+      "note": "赞助者列表JSON文件的URL，如：/data/sponsors.json"
+    },
+    {
+      "name": "sponsorListUrl",
+      "label": "赞助名单提交链接",
+      "group": "赞助设置",
+      "type": "input",
+      "value": "",
+      "note": "用户提交赞助信息的链接，如GitHub PR链接"
+    },
+    {
+      "name": "postOutdatedDays",
+      "label": "文章时效性提示天数",
+      "group": "文章设置",
+      "type": "input",
+      "value": "180",
+      "note": "超过多少天的文章显示时效性提示，默认180天（6个月），设为0则始终显示"
+    },
+    {
+      "name": "licenseEnable",
+      "label": "显示文章许可协议",
+      "group": "文章设置",
+      "type": "toggle",
+      "value": true,
+      "note": "是否在文章底部显示许可协议信息"
+    },
+    {
+      "name": "licenseName",
+      "label": "许可协议名称",
+      "group": "文章设置",
+      "type": "input",
+      "value": "CC BY-NC-SA 4.0",
+      "note": "文章许可协议名称"
+    },
+    {
+      "name": "licenseUrl",
+      "label": "许可协议链接",
+      "group": "文章设置",
+      "type": "input",
+      "value": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "文章许可协议详情链接"
+    },
+    {
+      "name": "sponsorPageUrl",
+      "label": "赞助页面链接",
+      "group": "文章设置",
+      "type": "input",
+      "value": "/post/sponsor/",
+      "note": "文章底部赞助按钮跳转链接，默认 /post/sponsor/"
+    },
+    {
+      "name": "aboutAvatar",
+      "label": "头像",
+      "group": "关于页面",
+      "type": "picture-upload",
+      "value": "",
+      "note": "关于页面头像图片"
+    },
+    {
+      "name": "aboutSiteName",
+      "label": "站点名称",
+      "group": "关于页面",
+      "type": "input",
+      "value": "",
+      "note": "留空则使用站点名称"
+    },
+    {
+      "name": "aboutMotto",
+      "label": "座右铭",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutGithubUrl",
+      "label": "GitHub链接",
+      "group": "关于页面",
+      "type": "input",
+      "value": "",
+      "note": "座右铭下方的GitHub按钮链接，留空则不显示"
+    },
+    {
+      "name": "aboutFloatText",
+      "label": "浮动标签",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "每行一个标签，最多8个，显示在头像两侧"
+    },
+    {
+      "name": "aboutName",
+      "label": "姓名",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutGender",
+      "label": "性别",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutAddress",
+      "label": "地址",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutSchool",
+      "label": "学校",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutGrade",
+      "label": "年级",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutMajor",
+      "label": "专业",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutEmail",
+      "label": "邮箱",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutQQ",
+      "label": "QQ",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutBirthday",
+      "label": "生日",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    },
+    {
+      "name": "aboutBottomImg",
+      "label": "底部图片",
+      "group": "关于页面",
+      "type": "picture-upload",
+      "value": "",
+      "note": "个人信息卡片底部装饰图片"
+    },
+    {
+      "name": "aboutPersonalityType",
+      "label": "MBTI类型",
+      "group": "关于页面",
+      "type": "input",
+      "value": "",
+      "note": "如：ENFJ-T"
+    },
+    {
+      "name": "aboutPersonalityName",
+      "label": "MBTI名称",
+      "group": "关于页面",
+      "type": "input",
+      "value": "",
+      "note": "如：主人公"
+    },
+    {
+      "name": "aboutPersonalitySvg",
+      "label": "MBTI图标",
+      "group": "关于页面",
+      "type": "picture-upload",
+      "value": "",
+      "note": "MBTI性格类型SVG图标"
+    },
+    {
+      "name": "aboutPersonalityUrl",
+      "label": "MBTI链接",
+      "group": "关于页面",
+      "type": "input",
+      "value": "",
+      "note": "16Personalities网站链接"
+    },
+    {
+      "name": "aboutDescription",
+      "label": "个人描述",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "aboutSocialLinks",
+      "label": "社交链接",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "JSON格式：[{\"platform\":\"GitHub\",\"url\":\"https://github.com/xxx\",\"icon\":\"图标URL\"}]"
+    },
+    {
+      "name": "aboutSkillsTechnical",
+      "label": "技术技能",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "每行一个技能图标URL"
+    },
+    {
+      "name": "aboutSkillsGeneral",
+      "label": "通用技能",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "每行一个技能图标URL"
+    },
+    {
+      "name": "aboutSkillsLearning",
+      "label": "学习状态",
+      "group": "关于页面",
+      "type": "input",
+      "value": "正在持续学习中"
+    },
+    {
+      "name": "aboutProjects",
+      "label": "项目列表",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "JSON格式：[{\"name\":\"项目名\",\"description\":\"描述\",\"url\":\"链接\"}]"
+    },
+    {
+      "name": "aboutHobbies",
+      "label": "兴趣爱好",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": "",
+      "note": "每行一个爱好"
+    },
+    {
+      "name": "aboutEvaluationThoughts",
+      "label": "思想评价",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "aboutEvaluationWork",
+      "label": "工作评价",
+      "group": "关于页面",
+      "type": "textarea",
+      "value": ""
+    },
+    {
+      "name": "aboutEvaluationSummary",
+      "label": "总结评价",
+      "group": "关于页面",
+      "type": "input",
+      "value": ""
+    }
+  ]
+}

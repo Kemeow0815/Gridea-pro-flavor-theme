@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}友链 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">友链</h1>
+    <p class="page-subtitle">志同道合的朋友们</p>
+  </div>
+
+  <div class="links-page">
+    {% if links|length > 0 %}
+    <div class="links-grid">
+      {% for link in links %}
+      <a href="{{ link.siteLink }}" class="link-card" target="_blank" rel="noopener noreferrer">
+        <div class="link-card__icon-wrapper">
+          {% if link.avatar %}
+          <img src="{{ link.avatar }}" alt="{{ link.siteName }}" />
+          {% else %}
+          <span class="link-card__avatar-fallback">{{ link.siteName|truncatechars:1 }}</span>
+          {% endif %}
+        </div>
+        <div class="link-card__content">
+          <h2 class="link-card__title">{{ link.siteName }}</h2>
+          {% if link.description %}
+          <p class="link-card__desc">{{ link.description }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p class="empty-state__text">友链位置虚位以待</p>
+      <p class="empty-state__hint meta-text">可在管理后台添加友情链接</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {# ── Link Application Section ── #}
+  <div class="link-application">
+    <div class="link-tabs">
+      <button class="link-tab__btn link-tab__btn--active" data-tab="my-info">我的博客信息</button>
+      <button class="link-tab__btn" data-tab="apply">申请友链</button>
+    </div>
+    
+    <div class="link-tab__content link-tab__content--active" id="tab-my-info">
+      <div class="my-blog-info">
+        <div class="my-blog-card">
+          {% if theme_config.linkPageAvatar %}
+          <img src="{{ theme_config.linkPageAvatar }}" alt="{{ config.siteName }}" class="my-blog-avatar">
+          {% elif config.avatar %}
+          <img src="{{ config.avatar }}" alt="{{ config.siteName }}" class="my-blog-avatar">
+          {% endif %}
+          <div class="my-blog-meta">
+            <span class="my-blog-name">{{ config.siteName }}</span>
+            {% if theme_config.linkPageDesc %}
+            <span class="my-blog-desc">{{ theme_config.linkPageDesc }}</span>
+            {% elif config.siteDescription %}
+            <span class="my-blog-desc">{{ config.siteDescription }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="copy-fields">
+          <div class="copy-field">
+            <span class="copy-field__label">博主</span>
+            <span class="copy-field__value">
+              {% if theme_config.linkPageAuthor %}{{ theme_config.linkPageAuthor }}{% else %}{{ config.siteName }}{% endif %}
+            </span>
+            <button class="copy-field__btn" data-copy="{% if theme_config.linkPageAuthor %}{{ theme_config.linkPageAuthor }}{% else %}{{ config.siteName }}{% endif %}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="copy-field">
+            <span class="copy-field__label">标题</span>
+            <span class="copy-field__value">{{ config.siteName }}</span>
+            <button class="copy-field__btn" data-copy="{{ config.siteName }}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="copy-field">
+            <span class="copy-field__label">介绍</span>
+            <span class="copy-field__value">
+              {% if theme_config.linkPageDesc %}{{ theme_config.linkPageDesc }}{% elif config.siteDescription %}{{ config.siteDescription }}{% else %}暂无描述{% endif %}
+            </span>
+            <button class="copy-field__btn" data-copy="{% if theme_config.linkPageDesc %}{{ theme_config.linkPageDesc }}{% elif config.siteDescription %}{{ config.siteDescription }}{% else %}暂无描述{% endif %}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="copy-field">
+            <span class="copy-field__label">网址</span>
+            <span class="copy-field__value">{{ config.domain }}</span>
+            <button class="copy-field__btn" data-copy="{{ config.domain }}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="copy-field">
+            <span class="copy-field__label">头像</span>
+            <span class="copy-field__value">
+              {% if theme_config.linkPageAvatar %}{{ theme_config.linkPageAvatar }}{% elif config.avatar %}{{ config.avatar }}{% else %}暂无头像{% endif %}
+            </span>
+            <button class="copy-field__btn" data-copy="{% if theme_config.linkPageAvatar %}{{ theme_config.linkPageAvatar }}{% elif config.avatar %}{{ config.avatar }}{% else %}{% endif %}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="copy-field">
+            <span class="copy-field__label">RSS</span>
+            <span class="copy-field__value">
+              {% if theme_config.linkPageRss %}{{ theme_config.linkPageRss }}{% elif config.rss %}{{ config.rss }}{% else %}暂无RSS{% endif %}
+            </span>
+            <button class="copy-field__btn" data-copy="{% if theme_config.linkPageRss %}{{ theme_config.linkPageRss }}{% elif config.rss %}{{ config.rss }}{% else %}{% endif %}" title="复制">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="link-tab__content" id="tab-apply">
+      <div class="apply-content">
+        <ul class="apply-list">
+          <li class="apply-item">
+            <strong>申请要求：</strong>原则上与多数独立博客的友链要求一致
+            <ul class="apply-sublist">
+              <li>能够<strong>长期更新维护</strong>，并输出<strong>有价值的原创内容</strong></li>
+              <li>可以参考<a href="https://www.travellings.cn/docs/join.html" target="_blank" rel="noopener noreferrer">加入开往</a>页面的规则</li>
+            </ul>
+          </li>
+          <li class="apply-item">
+            <strong>申请方式：</strong>在评论区留言或发送邮件到
+            <a href="mailto:{% if theme_config.linkPageEmail %}{{ theme_config.linkPageEmail }}{% elif config.email %}{{ config.email }}{% else %}your@email.com{% endif %}" class="copy-email-link">{% if theme_config.linkPageEmail %}{{ theme_config.linkPageEmail }}{% elif config.email %}{{ config.email }}{% else %}your@email.com{% endif %}</a>
+            <button class="copy-field__btn copy-email-btn" data-copy="{% if theme_config.linkPageEmail %}{{ theme_config.linkPageEmail }}{% elif config.email %}{{ config.email }}{% else %}your@email.com{% endif %}" title="复制邮箱">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <ul class="apply-sublist">
+              <li>标题注明 <code>友链申请: 你的昵称</code></li>
+              <li>以<strong>任意形式</strong>附上友链信息</li>
+            </ul>
+            <div class="code-block">
+              <div class="code-block__header">
+                <span class="code-block__lang">ts</span>
+              </div>
+              <pre class="code-block__content"><code>export default {
+  title: '博客名称',
+  desc: '博客描述',
+  link: '博客地址',
+  avatar: '个人头像',
+  rss: '博客RSS', // 可选
+} satisfies Friend</code></pre>
+            </div>
+          </li>
+          <li class="apply-item">
+            <strong>信息可能会被适当修改</strong>，以保证展示效果
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {# ── Comments ── #}
+  {% include "partials/comments.html" %}
+</div>
+
+<script>
+(function() {
+  // Tab switching
+  var tabBtns = document.querySelectorAll('.link-tab__btn');
+  var tabContents = document.querySelectorAll('.link-tab__content');
+  
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var tabId = this.getAttribute('data-tab');
+      
+      // Remove active class from all buttons and contents
+      tabBtns.forEach(function(b) { b.classList.remove('link-tab__btn--active'); });
+      tabContents.forEach(function(c) { c.classList.remove('link-tab__content--active'); });
+      
+      // Add active class to current button and content
+      this.classList.add('link-tab__btn--active');
+      document.getElementById('tab-' + tabId).classList.add('link-tab__content--active');
+    });
+  });
+  
+  // Copy functionality
+  var copyBtns = document.querySelectorAll('.copy-field__btn');
+  var copyIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+  var checkIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  
+  copyBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var text = this.getAttribute('data-copy');
+      if (text) {
+        navigator.clipboard.writeText(text).then(function() {
+          // Show success state
+          btn.classList.add('copy-field__btn--success');
+          btn.innerHTML = checkIconSvg;
+          
+          // Reset after 1.5 seconds
+          setTimeout(function() {
+            btn.classList.remove('copy-field__btn--success');
+            btn.innerHTML = copyIconSvg;
+          }, 1500);
+        }).catch(function() {
+          // Show error state
+          btn.classList.add('copy-field__btn--error');
+          setTimeout(function() {
+            btn.classList.remove('copy-field__btn--error');
+          }, 1500);
+        });
+      }
+    });
+  });
+})();
+</script>
+{% endblock %}

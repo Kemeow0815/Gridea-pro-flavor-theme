@@ -1,0 +1,164 @@
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      {# ── Left: avatar + site name ── #}
+      <div class="top-bar__left">
+        {% if theme_config.siteLogo %}
+        <a href="{{ config.domain }}" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="{{ theme_config.siteLogo }}" alt="{{ config.siteName }}" />
+        </a>
+        {% elif config.avatar %}
+        <a href="{{ config.domain }}" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="{{ config.avatar }}" alt="{{ config.siteName }}" />
+        </a>
+        {% endif %}
+        <a href="{{ config.domain }}" class="site-name-link">{{ config.siteName }}</a>
+      </div>
+
+      {# ── Center: nav items (desktop + mobile dropdown) ── #}
+      <nav class="top-bar__nav" id="sectionBar">
+        {% if menus|length > 0 %}
+        {% for menu in menus %}
+          {% if menu.children and menu.children|length > 0 %}
+          {# Menu item with children - dropdown #}
+          <div class="nav-item-wrapper">
+            <div class="nav-item nav-item--has-children" data-menu-id="menu-{{ loop.index }}">
+              <a class="nav-item__link" href="javascript:void(0);">{{ menu.name }}</a>
+              <svg class="nav-item__arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="nav-submenu" id="submenu-menu-{{ loop.index }}">
+              {% for child in menu.children %}
+              <a class="nav-submenu__item" href="{{ child.link }}">{{ child.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+          {% else %}
+          {# Simple menu item #}
+          <a class="nav-item" href="{{ menu.link }}">{{ menu.name }}</a>
+          {% endif %}
+        {% endfor %}
+        {% endif %}
+      </nav>
+
+      {# ── Right: search + theme toggle + mobile toggle ── #}
+      <div class="top-bar__right">
+        <button class="btn-icon btn-theme" id="btnTheme" type="button" aria-label="切换主题">
+          {# Moon icon (shown in dark mode) #}
+          <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.742 13.045a8 8 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.03 8.03 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10 10 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.94 9.94 0 0 0 7.072 2.93a9.93 9.93 0 0 0 7.07-2.929a10 10 0 0 0 2.583-4.491a1 1 0 0 0-1.224-1.224m-2.772 4.301a7.95 7.95 0 0 1-5.656 2.343a7.95 7.95 0 0 1-5.658-2.344c-3.118-3.119-3.118-8.195 0-11.314a8 8 0 0 1 2.06-1.483a10.03 10.03 0 0 0 2.89 7.848a9.97 9.97 0 0 0 7.848 2.891a8 8 0 0 1-1.484 2.059"/>
+          </svg>
+          {# Sun icon (shown in light mode) #}
+          <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/>
+            <path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/>
+            <path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/>
+            <path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+{# Spacer to offset fixed header height #}
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  // Mobile nav toggle
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function(){
+    nav.classList.toggle('top-bar__nav--open');
+    if (hamburger) hamburger.classList.toggle('is-active');
+  });
+
+  // Submenu toggle for mobile
+  var navItemsWithChildren = document.querySelectorAll('.nav-item--has-children');
+  navItemsWithChildren.forEach(function(item) {
+    item.addEventListener('click', function(e) {
+      // Only handle click on mobile
+      if (window.innerWidth > 768) return;
+      
+      e.preventDefault();
+      e.stopPropagation();
+      
+      var menuId = this.getAttribute('data-menu-id');
+      var submenu = document.getElementById('submenu-' + menuId);
+      
+      // Close other open submenus
+      navItemsWithChildren.forEach(function(otherItem) {
+        if (otherItem !== item) {
+          var otherMenuId = otherItem.getAttribute('data-menu-id');
+          var otherSubmenu = document.getElementById('submenu-' + otherMenuId);
+          if (otherSubmenu && otherSubmenu.classList.contains('nav-submenu--open')) {
+            otherSubmenu.classList.remove('nav-submenu--open');
+            otherItem.classList.remove('nav-item--expanded');
+          }
+        }
+      });
+      
+      // Toggle current submenu
+      if (submenu) {
+        submenu.classList.toggle('nav-submenu--open');
+        this.classList.toggle('nav-item--expanded');
+      }
+    });
+  });
+
+  // Close mobile nav when clicking on simple nav items
+  nav.querySelectorAll('.nav-item:not(.nav-item--has-children)').forEach(function(item){
+    item.addEventListener('click', function(){
+      nav.classList.remove('top-bar__nav--open');
+      if (hamburger) hamburger.classList.remove('is-active');
+    });
+  });
+
+  // Theme toggle with performance optimization
+  var themeBtn = document.getElementById('btnTheme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      // Add class to disable transitions during theme change
+      document.body.classList.add('theme-changing');
+      
+      // Use requestAnimationFrame for smooth theme switch
+      requestAnimationFrame(function() {
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Remove the class after theme change is complete
+        requestAnimationFrame(function() {
+          document.body.classList.remove('theme-changing');
+        });
+      });
+    });
+  }
+})();
+</script>

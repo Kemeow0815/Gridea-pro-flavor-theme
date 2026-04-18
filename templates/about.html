@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div id="about-container">
+  <!-- 顶部区域 -->
+  <section class="top-section">
+    <div class="top-content">
+      <div class="float-texts float-texts--left">
+        {% if theme_config.aboutFloatText %}
+          {{ theme_config.aboutFloatText }}
+        {% endif %}
+      </div>
+      <div class="avatar-container">
+        {% if theme_config.aboutAvatar %}
+          <img class="no-lightbox avatar" src="{{ theme_config.aboutAvatar }}" alt="avatar">
+        {% else %}
+          <img class="no-lightbox avatar" src="{{ config.avatar }}" alt="avatar">
+        {% endif %}
+      </div>
+      <div class="float-texts float-texts--right">
+        {% if theme_config.aboutFloatText %}
+          {{ theme_config.aboutFloatText }}
+        {% endif %}
+      </div>
+    </div>
+    <div class="site-name">{% if theme_config.aboutSiteName %}{{ theme_config.aboutSiteName }}{% else %}{{ config.siteName }}{% endif %}</div>
+    <div class="motto">{{ theme_config.aboutMotto }}</div>
+    {% if theme_config.aboutGithubUrl %}
+    <a href="{{ theme_config.aboutGithubUrl }}" target="_blank" rel="noopener" class="about-github-btn">
+      <svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M496 48a448 448 0 1 0 0 896 448 448 0 1 0 0-896z" fill="#8B8E98"></path><path d="M496 864a368 368 0 1 1 368-368 368 368 0 0 1-368 368z" fill="#7E8189"></path><path d="M577.28 693.6A176 176 0 0 1 624 800v84c0 8.8 3.68 34.08 14.4 36.96L496 946.88l-144-25.76c11.52-2.56 16-28.32 16-37.12V832c-124.64 27.04-150.4-68.8-150.4-68.8-20.48-51.68-49.76-65.6-49.76-65.6-40.64-27.68 3.04-27.2 3.04-27.2A94.24 94.24 0 0 1 240 716.64c40 68.32 103.04 62.72 128 51.36 4.16-28.96 33.6-62.88 46.4-74.08-99.52-11.36-204.16-49.76-204.16-221.44A173.28 173.28 0 0 1 256 352a161.44 161.44 0 0 1 4.48-118.56s37.6-12 123.2 45.92a425.76 425.76 0 0 1 224 0c85.44-57.92 123.04-45.92 123.04-45.92A161.44 161.44 0 0 1 736 352a173.28 173.28 0 0 1 45.92 120.16c-0.16 172.48-104.8 210.4-204.64 221.44z" fill="#FAEFDE"></path><path d="M496 32a464 464 0 0 0-152.64 902.08 16 16 0 0 0 8.8 3.04A464 464 0 1 0 496 32z m-116.8 880a99.52 99.52 0 0 0 4.8-27.84v-8.64V832a16 16 0 0 0-19.36-16c-107.52 23.36-130.72-54.08-131.68-57.28v-1.76a151.04 151.04 0 0 0-48-67.84 85.92 85.92 0 0 1 40.96 35.2c42.24 72.48 112 74.4 148.8 57.92a16 16 0 0 0 9.28-12.32 137.92 137.92 0 0 1 40.96-64 16 16 0 0 0-8.96-27.84c-93.92-10.72-189.92-43.52-189.92-205.44a157.12 157.12 0 0 1 41.92-109.44 16 16 0 0 0 4-16.96 141.44 141.44 0 0 1 0-97.44c13.6 0 46.72 6.24 102.72 44.16a16 16 0 0 0 13.28 2.24 408.96 408.96 0 0 1 215.68 0 16 16 0 0 0 13.28-2.24c56.16-38.08 89.44-43.84 102.56-44.32a141.92 141.92 0 0 1 1.12 97.6 16 16 0 0 0 3.04 16.8 157.12 157.12 0 0 1 41.76 109.44c0 162.08-96 194.72-190.24 205.12a16 16 0 0 0-8.64 28A163.2 163.2 0 0 1 608 800v84a100.48 100.48 0 0 0 4.64 28 429.76 429.76 0 0 1-233.44 0z m264-9.6a66.08 66.08 0 0 1-3.2-18.08V800a186.56 186.56 0 0 0-32-94.56c88.8-15.04 190.24-61.12 190.24-232.96a188.16 188.16 0 0 0-43.84-123.68 183.04 183.04 0 0 0-7.68-120.96 16 16 0 0 0-9.92-9.28c-4.48-1.44-45.6-12.16-130.88 43.84a441.76 441.76 0 0 0-218.56 0c-85.28-56-126.4-45.28-130.88-43.84a16 16 0 0 0-9.92 9.28 182.72 182.72 0 0 0-7.68 120.96 188 188 0 0 0-43.84 123.68c0 170.4 99.68 217.28 187.68 232.96a152.16 152.16 0 0 0-27.84 50.56c-22.72 6.4-69.44 6.56-100.64-47.04a110.4 110.4 0 0 0-82.4-54.4c-8.64 0-30.4 1.44-35.52 18.08s14.56 32 23.36 38.4l2.08 1.12c0.96 0 24.32 12.8 41.6 56.48 3.68 11.36 35.52 97.6 149.6 82.4v32.96a64 64 0 0 1-3.36 18.08 432 432 0 1 1 294.56 0z" fill="#8D6C9F"></path><path d="M496 592a16 16 0 0 0-16 16v32a16 16 0 0 0 32 0v-32a16 16 0 0 0-16-16z m73.6 40.48a16 16 0 0 0 30.88-8.48L592 593.28a16 16 0 0 0-30.88 8.32z m-221.6-80.16a16 16 0 0 0-21.92 5.92l-16 27.68a16 16 0 0 0 27.68 16l16-27.68a16 16 0 0 0-5.76-21.92z m306.08 49.6a16 16 0 1 0 27.68-16l-16-27.68a16 16 0 0 0-27.68 16z m-234.72-20a16 16 0 0 0-19.52 11.36L391.52 624a16 16 0 1 0 30.88 8.32l8.32-30.88a16 16 0 0 0-11.36-19.52zM661.6 151.36a363.36 363.36 0 0 0-36.8-16 16 16 0 0 0-11.2 29.92 337.6 337.6 0 0 1 33.6 14.72 16 16 0 0 0 7.2 1.76 16 16 0 0 0 7.2-30.24z m-107.2-34.72a369.28 369.28 0 0 0-240 43.52 16 16 0 0 0 8 29.92 16 16 0 0 0 7.84-2.08 337.6 337.6 0 0 1 219.2-39.68 16 16 0 1 0 5.12-32z" fill="#8D6C9F"></path></svg>
+      <span>Follow Me 🛫</span>
+    </a>
+    {% endif %}
+  </section>
+
+  <!-- 信息区域 -->
+  <section class="info-section">
+    <div class="left-column card">
+      <div class="personal-info">
+        <h2 class="section-title">个人信息</h2>
+        <div class="info-grid">
+          {% if theme_config.aboutName %}
+          <p><strong>姓名:</strong> {{ theme_config.aboutName }}</p>
+          {% endif %}
+          {% if theme_config.aboutGender %}
+          <p><strong>性别:</strong> {{ theme_config.aboutGender }}</p>
+          {% endif %}
+          {% if theme_config.aboutAddress %}
+          <p><strong>地址:</strong> {{ theme_config.aboutAddress }}</p>
+          {% endif %}
+          {% if theme_config.aboutSchool %}
+          <p><strong>学校:</strong> {{ theme_config.aboutSchool }}</p>
+          {% endif %}
+          {% if theme_config.aboutGrade %}
+          <p><strong>年级:</strong> {{ theme_config.aboutGrade }}</p>
+          {% endif %}
+          {% if theme_config.aboutMajor %}
+          <p><strong>专业:</strong> {{ theme_config.aboutMajor }}</p>
+          {% endif %}
+          {% if theme_config.aboutEmail %}
+          <p><strong>邮箱:</strong> <a href="mailto:{{ theme_config.aboutEmail }}">{{ theme_config.aboutEmail }}</a></p>
+          {% endif %}
+          {% if theme_config.aboutQQ %}
+          <p><strong>QQ:</strong> {{ theme_config.aboutQQ }}</p>
+          {% endif %}
+          {% if theme_config.aboutBirthday %}
+          <p><strong>生日:</strong> {{ theme_config.aboutBirthday }}</p>
+          {% endif %}
+        </div>
+      </div>
+      <div class="flex-1"></div>
+      {% if theme_config.aboutBottomImg %}
+      <img class="left-column-bottom" src="{{ theme_config.aboutBottomImg }}" alt="">
+      {% endif %}
+    </div>
+    <div class="right-column">
+      <div class="personality card">
+        <div class="personality-info">
+          {% if theme_config.aboutPersonalityType %}
+          <p class="type">{{ theme_config.aboutPersonalityType }}</p>
+          {% endif %}
+          {% if theme_config.aboutPersonalityName %}
+          <p class="type_name">{{ theme_config.aboutPersonalityName }}</p>
+          {% endif %}
+          <div class="flex-1"></div>
+          {% if theme_config.aboutPersonalityUrl %}
+          <p class="learn_more">
+            点击在 <a href="{{ theme_config.aboutPersonalityUrl }}" target="_blank" rel="noopener nofollower">16Personalities</a> 上了解更多
+          </p>
+          {% endif %}
+        </div>
+        {% if theme_config.aboutPersonalitySvg %}
+        <div class="personality-svg">
+          <img class="no-lightbox svg" src="{{ theme_config.aboutPersonalitySvg }}" alt="Personality SVG">
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="description-and-social card">
+        {% if theme_config.aboutDescription %}
+        <p class="description">{{ theme_config.aboutDescription }}</p>
+        {% endif %}
+        {% if theme_config.aboutSocialLinks %}
+        <div class="social-links" data-social-links="{{ theme_config.aboutSocialLinks }}">
+          <!-- 社交链接将由 JS 渲染 -->
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能和项目 -->
+  <section class="skills-and-projects">
+    <div class="skills card">
+      <h2 class="section-title">技能</h2>
+      <div class="skills-grid">
+        {% if theme_config.aboutSkillsTechnical %}
+        <div class="skill-category skill-category--technical" data-skills="{{ theme_config.aboutSkillsTechnical }}">
+          <!-- 技术技能将由 JS 渲染 -->
+        </div>
+        {% endif %}
+        {% if theme_config.aboutSkillsGeneral %}
+        <div class="skill-category category-2 skill-category--general" data-skills="{{ theme_config.aboutSkillsGeneral }}">
+          <!-- 通用技能将由 JS 渲染 -->
+        </div>
+        {% endif %}
+      </div>
+      {% if theme_config.aboutSkillsLearning %}
+      <p class="learning">{{ theme_config.aboutSkillsLearning }}</p>
+      {% endif %}
+    </div>
+    <div class="projects card">
+      <h2 class="section-title">项目</h2>
+      <div class="projects-grid" data-projects="{{ theme_config.aboutProjects }}">
+        <!-- 项目将由 JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 爱好和评价 -->
+  <section class="hobbies-and-evaluation">
+    <div class="hobbies card">
+      <h2 class="section-title">爱好</h2>
+      <ul class="hobbies-list" data-hobbies="{{ theme_config.aboutHobbies }}">
+        <!-- 爱好将由 JS 渲染 -->
+      </ul>
+    </div>
+    <div class="self-evaluation card">
+      <h2 class="section-title">评价</h2>
+      {% if theme_config.aboutEvaluationThoughts %}
+      <p><strong>思想:</strong> {{ theme_config.aboutEvaluationThoughts }}</p>
+      {% endif %}
+      {% if theme_config.aboutEvaluationWork %}
+      <p><strong>工作:</strong> {{ theme_config.aboutEvaluationWork }}</p>
+      {% endif %}
+      {% if theme_config.aboutEvaluationSummary %}
+      <p class="summary"><strong>总结:</strong> {{ theme_config.aboutEvaluationSummary }}</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  // 解析浮动标签
+  function renderFloatTexts() {
+    const leftContainer = document.querySelector('.float-texts--left');
+    const rightContainer = document.querySelector('.float-texts--right');
+    const floatTextData = leftContainer ? leftContainer.textContent.trim() : '';
+    
+    if (!floatTextData) return;
+    
+    const texts = floatTextData.split('\n').filter(t => t.trim());
+    
+    leftContainer.innerHTML = '';
+    rightContainer.innerHTML = '';
+    
+    texts.slice(0, 4).forEach((text, index) => {
+      const div = document.createElement('div');
+      div.className = `float-text float-text-${index + 1}`;
+      div.textContent = text.trim();
+      leftContainer.appendChild(div);
+    });
+    
+    texts.slice(4, 8).forEach((text, index) => {
+      const div = document.createElement('div');
+      div.className = `float-text float-text-${index + 5}`;
+      div.textContent = text.trim();
+      rightContainer.appendChild(div);
+    });
+  }
+  
+  // 解析社交链接
+  function renderSocialLinks() {
+    const container = document.querySelector('.social-links');
+    if (!container) return;
+    
+    const data = container.getAttribute('data-social-links');
+    if (!data) return;
+    
+    try {
+      const links = JSON.parse(data);
+      container.innerHTML = links.map(link => `
+        <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">
+          <img class="no-lightbox" src="${escapeHtml(link.icon)}" alt="${escapeHtml(link.platform)}">
+        </a>
+      `).join('');
+    } catch (e) {
+      console.error('社交链接解析失败:', e);
+    }
+  }
+  
+  // 解析技能
+  function renderSkills() {
+    document.querySelectorAll('.skill-category').forEach(container => {
+      const data = container.getAttribute('data-skills');
+      if (!data) return;
+      
+      const skills = data.split('\n').filter(s => s.trim());
+      container.innerHTML = skills.map(skill => `
+        <div class="skill-card">
+          <img src="${escapeHtml(skill.trim())}" alt="技能图标">
+        </div>
+      `).join('');
+    });
+  }
+  
+  // 解析项目
+  function renderProjects() {
+    const container = document.querySelector('.projects-grid');
+    if (!container) return;
+    
+    const data = container.getAttribute('data-projects');
+    if (!data) return;
+    
+    try {
+      const projects = JSON.parse(data);
+      container.innerHTML = projects.map(project => `
+        <div class="project">
+          <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener">
+            <h3>${escapeHtml(project.name)}</h3>
+            <p>${escapeHtml(project.description)}</p>
+          </a>
+        </div>
+      `).join('');
+    } catch (e) {
+      console.error('项目解析失败:', e);
+    }
+  }
+  
+  // 解析爱好
+  function renderHobbies() {
+    const container = document.querySelector('.hobbies-list');
+    if (!container) return;
+    
+    const data = container.getAttribute('data-hobbies');
+    if (!data) return;
+    
+    const hobbies = data.split('\n').filter(h => h.trim());
+    container.innerHTML = hobbies.map(hobby => `
+      <li>${escapeHtml(hobby.trim())}</li>
+    `).join('');
+  }
+  
+  // HTML转义
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  // 初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      renderFloatTexts();
+      renderSocialLinks();
+      renderSkills();
+      renderProjects();
+      renderHobbies();
+    });
+  } else {
+    renderFloatTexts();
+    renderSocialLinks();
+    renderSkills();
+    renderProjects();
+    renderHobbies();
+  }
+})();
+</script>
+{% endblock %}

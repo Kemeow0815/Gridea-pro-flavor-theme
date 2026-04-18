@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}{{ config.siteName }}{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body class="flavor-theme">
+
+  <!-- 加载页面 -->
+  {% if theme_config.loadingOverlayEnable %}
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      {% if theme_config.loadingOverlaySpinner %}
+      <div class="loading-spinner"></div>
+      {% endif %}
+      <div class="loading-title">{{ theme_config.loadingOverlayTitle }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 流星背景 -->
+  <div class="bg-container">
+    <div class="bg-stars" id="bg-stars"></div>
+  </div>
+
+  {% include "partials/header.html" %}
+
+  <main class="site-main" role="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  {% if theme_config.showSearch %}
+  {% include "partials/search.html" %}
+  {% endif %}
+
+  {% block scripts %}{% endblock %}
+
+  {% if theme_config.customCss %}
+  <style>{{ theme_config.customCss|safe }}</style>
+  {% endif %}
+
+  {% if theme_config.customJs %}
+  <script>{{ theme_config.customJs|safe }}</script>
+  {% endif %}
+
+  <!-- 加载页面脚本 -->
+  {% if theme_config.loadingOverlayEnable %}
+  <script>
+  (function() {
+    // 页面加载完成后隐藏加载动画
+    function hideLoadingOverlay() {
+      const overlay = document.getElementById('loading-overlay');
+      if (overlay) {
+        overlay.classList.add('fade-out');
+        setTimeout(function() {
+          overlay.style.display = 'none';
+        }, 600);
+      }
+    }
+    
+    // 等待页面完全加载
+    if (document.readyState === 'complete') {
+      hideLoadingOverlay();
+    } else {
+      window.addEventListener('load', hideLoadingOverlay);
+    }
+  })();
+  </script>
+  {% endif %}
+
+  <!-- 流星背景脚本 - 性能优化 -->
+  <script>
+  (function() {
+    const starsContainer = document.getElementById('bg-stars');
+    if (!starsContainer) return;
+    
+    // 检测移动端和性能模式
+    const isMobile = window.matchMedia('(max-width: 750px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // 根据设备调整流星数量
+    const starCount = isMobile ? 15 : (prefersReducedMotion ? 0 : 25);
+    
+    // 使用 DocumentFragment 批量添加
+    const fragment = document.createDocumentFragment();
+    
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'bg-star';
+      
+      // 随机参数 - 使用整数避免过多重绘
+      const topOffset = Math.floor(Math.random() * 130) + 'vh';
+      const fallDuration = (Math.floor(Math.random() * 8) + 6) + 's';
+      const fallDelay = (Math.floor(Math.random() * 15)) + 's';
+      
+      star.style.setProperty('--top-offset', topOffset);
+      star.style.setProperty('--fall-duration', fallDuration);
+      star.style.setProperty('--fall-delay', fallDelay);
+      
+      fragment.appendChild(star);
+    }
+    
+    starsContainer.appendChild(fragment);
+  })();
+  </script>
+
+</body>
+</html>

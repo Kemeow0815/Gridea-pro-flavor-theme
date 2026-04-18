@@ -1,0 +1,72 @@
+<section class="comment-section">
+  <h2 class="comment-section__title">评论</h2>
+  <script>
+    // Set initial theme based on current site theme
+    (function() {
+      const siteTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const giscusTheme = siteTheme === 'light' ? 'light' : 'dark';
+      
+      // Create giscus script with correct initial theme
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.setAttribute('data-repo', '{{ commentSetting.repo }}');
+      script.setAttribute('data-repo-id', '{{ commentSetting.repoId }}');
+      script.setAttribute('data-category', '{{ commentSetting.category }}');
+      script.setAttribute('data-category-id', '{{ commentSetting.categoryId }}');
+      script.setAttribute('data-mapping', 'pathname');
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '1');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'top');
+      script.setAttribute('data-theme', giscusTheme);
+      script.setAttribute('data-lang', 'zh-CN');
+      script.setAttribute('crossorigin', 'anonymous');
+      script.async = true;
+      
+      // Insert after the title
+      const title = document.querySelector('.comment-section__title');
+      if (title) {
+        title.after(script);
+      } else {
+        document.querySelector('.comment-section').appendChild(script);
+      }
+    })();
+  </script>
+  <script>
+    // Giscus theme adapter - sync with site theme
+    (function() {
+      function updateGiscusTheme() {
+        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        const giscusTheme = theme === 'light' ? 'light' : 'dark';
+
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe) {
+          iframe.contentWindow.postMessage({
+            giscus: {
+              setConfig: {
+                theme: giscusTheme
+              }
+            }
+          }, 'https://giscus.app');
+        }
+      }
+
+      // Listen for theme changes
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+            updateGiscusTheme();
+          }
+        });
+      });
+
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+
+      // Also listen for custom theme change events
+      document.addEventListener('themeChanged', updateGiscusTheme);
+    })();
+  </script>
+</section>

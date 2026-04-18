@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
+
+{% block head %}
+<meta property="og:title" content="{{ post.title }}" />
+<meta property="og:type" content="article" />
+{% if post.feature %}
+<meta property="og:image" content="{{ post.feature }}" />
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">{{ post.title }}</h1>
+    <div class="article-meta">
+      {% if post.categories|length > 0 %}
+      {% for cat in post.categories %}
+      <a href="{{ cat.link }}" class="article-meta__category">{{ cat.name }}</a>
+      {% if not forloop.Last %}<span class="article-meta__sep">·</span>{% endif %}
+      {% endfor %}
+      <span class="article-meta__sep">·</span>
+      {% endif %}
+      <span class="article-meta__item">{{ post.dateFormat }}</span>
+      {% if post.stats.minutes > 0 %}
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">{{ post.stats.minutes }} 分钟阅读</span>
+      {% endif %}
+    </div>
+    {% if post.tags|length > 0 %}
+    <div class="article-header__tags">
+      {% for tag in post.tags %}
+      <a href="{{ tag.link }}" class="tag-pill tag-pill--sm">{{ tag.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% if post.feature %}
+  <div class="article-feature">
+    <img src="{{ post.feature }}" alt="{{ post.title }}" />
+  </div>
+  {% endif %}
+
+  {# Post Update Notice - 文章时效性提示 #}
+  <div id="outdated-notice" class="post-update-notice" data-publish-date="{{ post.date }}" data-update-date="{{ post.updatedAt|default:post.date }}">
+    <div class="post-update-notice__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+    </div>
+    <div class="post-update-notice__content">
+      <span id="outdated-message">正在计算文章时效性...</span>
+    </div>
+  </div>
+
+  <div class="article-content">
+    {{ post.content|safe }}
+  </div>
+
+  {# ── Article Feedback Section ── #}
+  <div class="post-feedback">
+    <div class="post-feedback__content">
+      <div class="post-feedback__left">
+        <div class="post-feedback__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.838 17.638q.362-.363.362-.888t-.362-.888t-.888-.362t-.887.363t-.363.887t.363.888t.887.362t.888-.363M11.05 14.15h1.85q0-.825.188-1.3t1.062-1.3q.65-.65 1.025-1.238T15.55 8.9q0-1.4-1.025-2.15T12.1 6q-1.425 0-2.312.75T8.55 8.55l1.65.65q.125-.45.563-.975T12.1 7.7q.8 0 1.2.438t.4.962q0 .5-.3.938t-.75.812q-1.1.975-1.35 1.475t-.25 1.825M12 22q-2.075 0-3.9-.787t-3.175-2.138T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"/>
+          </svg>
+        </div>
+        <p class="post-feedback__text">这篇文章是否对你有帮助？</p>
+      </div>
+      <div class="post-feedback__buttons">
+        <a href="mailto:{{ theme_config.emailUrl|default:'' }}" class="post-feedback__btn post-feedback__btn--secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 3H0v18h24V3zm20 2v14H2V5zM10 7H6v4h4zm-6 6h8v4H4zm16-6h-6v2h6zm-6 4h6v2h-6zm6 4h-6v2h6z"/>
+          </svg>
+          联系
+        </a>
+        <a href="{{ theme_config.sponsorPageUrl|default:"/post/sponsor/" }}" class="post-feedback__btn post-feedback__btn--primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="m12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812T2.388 10.4T2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412t-2.625 2.963T13.45 19.7zm0-2.7q2.4-2.15 3.95-3.687t2.45-2.675t1.25-2.026T20 8.15q0-1.5-1-2.5t-2.5-1q-1.175 0-2.175.662T12.95 7h-1.9q-.375-1.025-1.375-1.687T7.5 4.65q-1.5 0-2.5 1t-1 2.5q0 .875.35 1.763t1.25 2.025t2.45 2.675T12 18.3m0-6.825"/>
+          </svg>
+          赞助
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {# ── License Block ── #}
+  {% if theme_config.licenseEnable|default:true %}
+  <div class="post-license" id="post-license">
+    <div class="post-license__content">
+      <div class="post-license__title">{{ post.title }}</div>
+      <a id="current-link" class="post-license__link" style="display:none;"></a>
+      <div class="post-license__meta">
+        <div class="post-license__item">
+          <div class="post-license__label">作者</div>
+          <div class="post-license__value">{{ config.siteName }}</div>
+        </div>
+        <div class="post-license__item">
+          <div class="post-license__label">发布于</div>
+          <div class="post-license__value">{{ post.date }}</div>
+        </div>
+        <div class="post-license__item">
+          <div class="post-license__label">许可协议</div>
+          <a href="{{ theme_config.licenseUrl|default:"https://creativecommons.org/licenses/by-nc-sa/4.0/" }}" target="_blank" rel="noopener noreferrer" class="post-license__value post-license__value--link">
+            {{ theme_config.licenseName|default:"CC BY-NC-SA 4.0" }}
+          </a>
+        </div>
+      </div>
+    </div>
+    <svg class="post-license__bg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="m11.89 10.34l-1.34.7c-.14-.3-.31-.51-.52-.63s-.41-.18-.58-.18c-.9 0-1.34.59-1.34 1.77c0 .54.11.97.34 1.29c.22.32.55.48 1 .48c.58 0 .99-.27 1.23-.86l1.23.63c-.26.49-.62.87-1.09 1.15q-.69.42-1.53.42c-.9 0-1.62-.27-2.17-.82C6.58 13.74 6.3 13 6.3 12c0-.95.28-1.7.83-2.26q.84-.84 2.1-.84c1.24-.01 2.13.48 2.66 1.44m5.77 0l-1.32.7c-.14-.3-.34-.51-.53-.63q-.315-.18-.6-.18c-.89 0-1.34.59-1.34 1.77c0 .54.13.97.34 1.29c.23.32.56.48 1 .48c.59 0 1-.27 1.24-.86l1.25.63c-.28.49-.65.87-1.11 1.15c-.47.28-.97.42-1.52.42c-.9 0-1.63-.27-2.17-.82S12.09 13 12.09 12c0-.95.28-1.7.83-2.26S14.17 8.9 15 8.9c1.26-.01 2.14.48 2.66 1.44M12 3.5a8.5 8.5 0 0 1 8.5 8.5a8.5 8.5 0 0 1-8.5 8.5A8.5 8.5 0 0 1 3.5 12A8.5 8.5 0 0 1 12 3.5M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/>
+    </svg>
+  </div>
+  {% endif %}
+
+  {# ── Prev / Next navigation ── #}
+  <nav class="post-nav">
+    {% if post.prevPost %}
+    <a href="{{ post.prevPost.link }}" class="post-nav-card post-nav-card--prev">
+      {% if post.prevPost.feature %}
+      <div class="post-nav-card__img">
+        <img src="{{ post.prevPost.feature }}" alt="{{ post.prevPost.title }}" loading="lazy" />
+      </div>
+      {% endif %}
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">{{ post.prevPost.title }}</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    {% else %}
+    <div class="post-nav-card post-nav-card--empty">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__empty-text">没有上一篇了~</span>
+      </div>
+    </div>
+    {% endif %}
+    {% if post.nextPost %}
+    <a href="{{ post.nextPost.link }}" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">{{ post.nextPost.title }}</span>
+      </div>
+      {% if post.nextPost.feature %}
+      <div class="post-nav-card__img">
+        <img src="{{ post.nextPost.feature }}" alt="{{ post.nextPost.title }}" loading="lazy" />
+      </div>
+      {% endif %}
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    {% else %}
+    <div class="post-nav-card post-nav-card--empty post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__empty-text">没有下一篇了~</span>
+      </div>
+    </div>
+    {% endif %}
+  </nav>
+
+  {# ── 评论区 ── #}
+  {% include "partials/comments.html" %}
+</article>
+
+{# ── 文章目录 ── #}
+<script src="/scripts/articletoc.js"></script>
+
+{# ── 图片灯箱 ── #}
+<script src="/scripts/lightbox.js"></script>
+
+{# ── 回到顶部 & 跳转评论按钮 ── #}
+<div class="article-float-btns">
+  <button id="go-to-comments-btn" class="float-btn" aria-label="跳转到评论" title="跳转到评论">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="currentColor"><path d="M17 9H7V7h10zM7 13h10v-2H7z"/><path fill-rule="evenodd" d="M2 18V2h20v16h-6v4h-2a4 4 0 0 1-4-4zm10-2v2a2 2 0 0 0 2 2v-4h6V4H4v12z" clip-rule="evenodd"/></g></svg>
+  </button>
+  <button id="back-to-top-btn" class="float-btn" aria-label="回到顶部" title="回到顶部">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="m12 10.8l-3.9 3.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.6-4.6q.3-.3.7-.3t.7.3l4.6 4.6q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"/></svg>
+  </button>
+</div>
+
+<style>
+.article-float-btns {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 999;
+  pointer-events: none;
+}
+.float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateX(20px);
+  pointer-events: auto;
+}
+.float-btn.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.float-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+  transform: translateX(0) scale(1.1);
+}
+.float-btn:active {
+  transform: translateX(0) scale(0.95);
+}
+@media (max-width: 768px) {
+  .article-float-btns {
+    right: 16px;
+    bottom: 80px;
+  }
+  .float-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+</style>
+
+<script>
+(function() {
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  const goToCommentsBtn = document.getElementById('go-to-comments-btn');
+  
+  // 显示/隐藏按钮
+  function toggleButtons() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 300) {
+      backToTopBtn.classList.add('visible');
+      goToCommentsBtn.classList.add('visible');
+    } else {
+      backToTopBtn.classList.remove('visible');
+      goToCommentsBtn.classList.remove('visible');
+    }
+  }
+  
+  // 回到顶部
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  
+  // 跳转到评论
+  goToCommentsBtn.addEventListener('click', function() {
+    const comments = document.querySelector('.comment-section');
+    if (comments) {
+      comments.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  
+  // 监听滚动
+  window.addEventListener('scroll', toggleButtons, { passive: true });
+  
+  // 初始化
+  toggleButtons();
+})();
+
+// 文章时效性提示
+(function() {
+  const OUTDATED_DAYS = parseInt('{{ theme_config.postOutdatedDays|default:"180" }}', 10) || 180;
+  
+  function updateNotice() {
+    const notice = document.getElementById('outdated-notice');
+    const message = document.getElementById('outdated-message');
+    if (!notice || !message) {
+      console.log('Post Update Notice: 组件未找到');
+      return;
+    }
+
+    const publishDateStr = notice.dataset.publishDate;
+    const updateDateStr = notice.dataset.updateDate;
+    
+    console.log('Post Update Notice Debug:', {
+      publishDateStr: publishDateStr,
+      updateDateStr: updateDateStr,
+      outdatedDays: OUTDATED_DAYS,
+      noticeElement: notice,
+      messageElement: message
+    });
+    
+    // 如果没有发布日期，显示默认提示
+    if (!publishDateStr) {
+      console.log('Post Update Notice: 发布日期为空，显示默认提示');
+      message.innerHTML = '无法获取文章发布日期，部分内容可能已随时间演变，请结合实际情况参考。';
+      notice.style.display = 'flex';
+      return;
+    }
+
+    const publishDate = new Date(publishDateStr);
+    const updateDate = updateDateStr ? new Date(updateDateStr) : publishDate;
+    const now = new Date();
+    
+    console.log('Post Update Notice Debug:', {
+      publishDate: publishDate,
+      updateDate: updateDate,
+      now: now,
+      isPublishValid: !isNaN(publishDate.getTime()),
+      isUpdateValid: !isNaN(updateDate.getTime())
+    });
+    
+    // 检查日期是否有效
+    if (isNaN(publishDate.getTime())) {
+      console.log('Post Update Notice: 发布日期格式无效，显示默认提示');
+      message.innerHTML = '文章日期格式异常，部分内容可能已随时间演变，请结合实际情况参考。';
+      notice.style.display = 'flex';
+      return;
+    }
+    
+    // 计算天数差
+    const diffTimeUpdated = Math.abs(now - updateDate);
+    const diffDaysUpdated = Math.floor(diffTimeUpdated / (1000 * 60 * 60 * 24));
+
+    const diffTimePublished = Math.abs(now - publishDate);
+    const diffDaysPublished = Math.floor(diffTimePublished / (1000 * 60 * 60 * 24));
+
+    console.log('Post Update Notice Debug:', {
+      diffDaysUpdated: diffDaysUpdated,
+      diffDaysPublished: diffDaysPublished,
+      threshold: OUTDATED_DAYS,
+      shouldShow: diffDaysUpdated >= OUTDATED_DAYS
+    });
+
+    let statusText = '';
+    if (diffDaysUpdated === 0) {
+      statusText = '这篇文章今天刚刚更新，内容非常新鲜。';
+    } else {
+      statusText = `文章初次发布于 <strong>${diffDaysPublished}</strong> 天前，最后修改于 <strong>${diffDaysUpdated}</strong> 天前，部分内容可能已随时间演变，请结合实际情况参考。`;
+    }
+
+    message.innerHTML = statusText;
+    
+    // 如果超过设置的天数或者日期无效，显示提示
+    if (diffDaysUpdated >= OUTDATED_DAYS || isNaN(diffDaysUpdated)) {
+      notice.style.display = 'flex';
+      console.log('Post Update Notice: 已显示');
+    } else {
+      console.log('Post Update Notice: 未超过阈值，不显示');
+    }
+  }
+
+  // 初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateNotice);
+  } else {
+    updateNotice();
+  }
+})();
+
+// License Block - 显示当前页面链接
+(function() {
+  const currentLink = document.getElementById('current-link');
+  if (currentLink) {
+    const url = new URL(window.location.href);
+    url.search = ''; // 移除查询字符串
+    if (url.hash.includes('giscus-')) {
+      url.hash = ''; // 移除 #giscus-xxx 的 hash
+    }
+    const cleanUrl = url.toString();
+    
+    currentLink.textContent = cleanUrl;
+    currentLink.href = cleanUrl;
+    currentLink.style.display = 'inline-block';
+  }
+})();
+</script>
+{% endblock %}

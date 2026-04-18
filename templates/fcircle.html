@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}朋友圈 | {{ config.siteName }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">朋友圈</h1>
+    <p class="page-subtitle">友链博客动态</p>
+  </div>
+
+  <div id="friend-circle-container">与主机通讯中……</div>
+</div>
+
+<script>
+  if (typeof UserConfig === 'undefined') {
+    var UserConfig = {
+      private_api_url: 'https://fc.268682.xyz/',
+      page_turning_number: 24,
+      error_img: 'https://fastly.jsdelivr.net/gh/Rock-Candy-Tea/Friend-Circle-Frontend/logo.png',
+    }
+  }
+</script>
+<link rel="stylesheet" href="/styles/yyyz.min.css">
+<link rel="stylesheet" href="/styles/element-plus-theme-fix.css">
+<script src="/scripts/yyyz.min.js"></script>
+{% endblock %}
